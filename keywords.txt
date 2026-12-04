@@ -1,0 +1,11 @@
+# Syntax Coloring Map For SMRT_Acceleration_Expt
+# Ref: https://arduino.github.io/arduino-cli/1.6/library-specification/#keywordstxt-format
+
+# Datatypes (KEYWORD1)
+Gate    KEYWORD1
+
+# Methods and Functions (KEYWORD2)
+
+# Instances (KEYWORD2)
+
+# Constants (LITERAL1)
