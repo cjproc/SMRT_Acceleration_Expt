@@ -45,5 +45,5 @@ jobs:
       - name: Install required libraries
         run: bin/sm.install-libraries
 
-      - name: Lint Arduino sketches
+      - name: Compile Arduino Uno
         run: bin/sm.lint
