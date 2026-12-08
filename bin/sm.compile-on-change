@@ -13,7 +13,7 @@ function watcher(){
 
 echo "Watch loop starting (ctrl-c to cancel)"
 while true; do
-  arduino-cli compile "$SKETCH"
+  arduino-cli compile --library . "$SKETCH"
   echo "Waiting for changes"
   watcher
 done
