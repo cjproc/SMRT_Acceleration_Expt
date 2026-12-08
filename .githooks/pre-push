@@ -6,4 +6,8 @@ do
     fi
 done
 
-bin/sm.lint || true
+bin/sm.lint || {
+  RED='\033[31m'
+  END='\033[0m'
+  echo -e "$REDError: Linter returned non-zero codeEND"
+}
