@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Fix versions with LibraryName@x.y.z if
+arduino-cli lib update-index && arduino-cli lib install \
+  IRremote@4.7.1 \
+  u8g2@2.36.19 \
+  digitalWriteFast@1.3.1
