@@ -2,7 +2,8 @@ name: Arduino Uno CI
 
 on:
   push:
-    branches:
+    - '*'
+  branches:
       - master
   pull_request:
     branches:
