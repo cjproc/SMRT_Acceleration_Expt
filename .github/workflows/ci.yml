@@ -33,5 +33,8 @@ jobs:
       - name: Install Arduino AVR core
         run: arduino-cli core install arduino:avr
 
+      - name: Install required libraries
+        run: bin/sm.install-libraries
+
       - name: Compile Arduino Uno
         run: bin/sm.lint
