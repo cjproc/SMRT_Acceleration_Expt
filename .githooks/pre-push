@@ -1,0 +1,7 @@
+while read local_ref local_sha remote_ref remote_sha
+do
+    if [ "$local_ref" = "refs/heads/master" ]; then
+        echo "ERROR: branch protected"
+        exit 1
+    fi
+done
