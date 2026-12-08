@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+branch=$(git symbolic-ref --quiet --short HEAD)
+
+if [ "$branch" = "master" ]; then
+    echo "ERROR: branch protected"
+    exit 1
+fi
