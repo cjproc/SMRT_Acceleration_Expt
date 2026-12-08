@@ -3,7 +3,10 @@ name: Arduino Uno CI
 on:
   push:
     branches:
-      - master
+      - '**'
+    tags:
+      - '**'
+
   pull_request:
     branches:
       - master
@@ -20,6 +23,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Arduino Lint
+        uses: arduino/arduino-lint-action@v3
+        with:
+          compliance: strict
+          project-type: all
 
       - name: Install Arduino CLI
         uses: arduino/setup-arduino-cli@v2
