@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# The `--library .` argument uses the current path instead of the installed version
+set -x
+arduino-cli compile --library . || ERR=$?
+arduino-lint --library-manager update || ERR=$?
+exit $ERR
