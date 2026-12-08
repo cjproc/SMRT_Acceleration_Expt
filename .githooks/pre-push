@@ -5,3 +5,5 @@ do
         exit 1
     fi
 done
+
+bin/sm.lint || true
