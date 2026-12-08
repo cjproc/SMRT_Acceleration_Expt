@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# This script watches the passed path (this can be a sketch directory or a .ino file).
+# If the compile fails it will retry on change. This allows changes to be made quickly.
+SKETCH="${1:-$SM_DEFAULT_SKETCH}"
+
+function watcher(){
+    # Recursively watch for all file changes in the repository
+    # Debounce small changes
+    sleep 0.5
+    inotifywait -r -e modify,create,delete,move --exclude '(\.git|build)' .
+    return $?
+}
+
+echo "Watch loop starting (ctrl-c to cancel)"
+while true; do
+  arduino-cli compile "$SKETCH"
+  echo "Waiting for changes"
+  watcher
+done

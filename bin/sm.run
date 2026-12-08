@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
+# Run this script from the root. It assumes that device/port/serial baud etc are already
+# configured using e.g. sketch.yaml (this should be found in the root.)
 set -ex
 arduino-cli compile
 arduino-cli upload
 arduino-cli monitor
-
