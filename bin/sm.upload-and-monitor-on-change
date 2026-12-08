@@ -34,10 +34,10 @@ trap 'exit 130' SIGINT
 
 echo "Watch loop starting (ctrl-c to cancel)"
 while true; do
-      # If it failed, don't run the monitor so can see the error log, instead just watch
-      watcher
   arduino-cli compile --library . "$SKETCH" && arduino-cli upload "$SKETCH" || {
+    # If it failed, don't run the monitor so can see the error log, instead just watch
+    watcher
   } && {
-      arduino-cli monitor
+    arduino-cli monitor
   }
 done

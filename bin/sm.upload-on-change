@@ -5,12 +5,12 @@
 # Monitoring must be cancelled before the sketch can be uploaded.
 SKETCH="${1:-$SM_DEFAULT_SKETCH}"
 
-function watcher(){
-    # Recursively watch for all file changes in the repository
-    # Debounce small changes
-    sleep 0.5
-    inotifywait -r -e modify,create,delete,move --exclude '(\.git|build)' .
-    return $?
+function watcher() {
+  # Recursively watch for all file changes in the repository
+  # Debounce small changes
+  sleep 0.5
+  inotifywait -r -e modify,create,delete,move --exclude '(\.git|build)' .
+  return $?
 }
 
 echo "Watch loop starting (ctrl-c to cancel)"
