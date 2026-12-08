@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# This script watches the passed path (this can be a sketch directory or a .ino file).
+# If the compile fails it will retry on change. This allows changes to be made quickly.
+# Important: The serial port cannot be used for monitoring AND uploading simultaneously.
+# Monitoring must be cancelled before the sketch can be uploaded.
+SKETCH="${1:-$SM_DEFAULT_SKETCH}"
+
+# The following starts a watch-exec loop which kills the monitor on any change
+# This allows for the compile-upload loop to function without being blocked
+# by the monitor connection
+function watcher() {
+  # Recursively watch for all file changes in the repository
+  # Debounce small changes
+  sleep 0.5
+  inotifywait -r -e modify,create,delete,move --exclude '(\.git|build)' .
+  return $?
+}
+echo "Starting monitor killer (this is spawned in a subshell)"
+(
+  while watcher; do
+    pkill -f 'arduino-cli monitor'
+  done
+) &
+WATCHER_PID=$!
+function cleanup_monitor_killer() {
+  echo "Killing monitor killer"
+  pkill inotifywait
+  kill "$WATCHER_PID" 2>/dev/null
+  wait "$WATCHER_PID" 2>/dev/null
+}
+trap cleanup_monitor_killer EXIT INT TERM
+# Allows us to use ctrl-c to break an infinite loop
+trap 'exit 130' SIGINT
+
+echo "Watch loop starting (ctrl-c to cancel)"
+while true; do
+  arduino-cli compile --library . "$SKETCH" && arduino-cli upload "$SKETCH" || {
+    # If it failed, don't run the monitor so can see the error log, instead just watch
+    watcher
+  } && {
+    arduino-cli monitor
+  }
+done
