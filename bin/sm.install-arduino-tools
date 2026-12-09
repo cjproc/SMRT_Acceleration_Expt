@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Downloads and installs release 1.6.0 into the current repository
+# See: https://github.com/arduino/arduino-cli/releases
+# See: https://github.com/arduino/arduino-lint/releases
+set -ex
+cd bin
+
+arduino_cli="arduino-cli_1.6.0_Linux_64bit.tar.gz"
+wget "https://github.com/arduino/arduino-cli/releases/download/v1.6.0/$arduino_cli"
+tar xf "$arduino_cli" arduino-cli
+\rm "$arduino_cli"
+
+arduino_lint="arduino-lint_1.3.0_Linux_64bit.tar.gz"
+wget "https://github.com/arduino/arduino-lint/releases/download/1.3.0/$arduino_lint"
+tar xf "$arduino_lint" arduino-lint
+\rm "$arduino_lint"
