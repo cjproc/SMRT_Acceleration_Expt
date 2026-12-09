@@ -1,10 +1,24 @@
 #!/usr/bin/env bash
 # The `--library .` argument uses the current path instead of the installed version
 set -x
-arduino-cli compile --library . || ERR=$?
-find examples -type d | xargs -I % arduino-cli compile --library % || ERR=$?
+\ls -1 examples | xargs -I % arduino-cli compile --library . examples/% || ERR=$?
+
+# https://github.com/arduino/arduino-lint/issues/905
+function bugfix_ArduinoLintIssue905 (){
+    find -name sketch.yaml | xargs -I % sed -i 's/^\([[:space:]]*-[[:space:]]*dir:\)/# \1/' %
+}
+function restore_ArduinoLintIssue905 (){
+    find -name sketch.yaml | xargs -I %  sed -i 's/^# \([[:space:]]*-[[:space:]]*dir:\)/\1/' %
+}
+
+bugfix_ArduinoLintIssue905
 # Pipelines uses an action which provides this already
 if command -v arduino-lint; then
-arduino-lint --library-manager update || ERR=$?
+  arduino-lint --library-manager update \
+    --compliance strict \
+    --project-type library || ERR=$?
 fi
+restore_ArduinoLintIssue905
+
+
 exit $ERR
