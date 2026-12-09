@@ -9,5 +9,5 @@ done
 bin/sm.lint || {
   RED='\033[31m'
   END='\033[0m'
-  echo -e "$REDError: Linter returned non-zero codeEND"
+  echo -e "${RED}Error: Linter returned non-zero code${END}"
 }
