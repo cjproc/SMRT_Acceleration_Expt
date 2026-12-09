@@ -2,7 +2,7 @@
     Basic
 
     Verifies that the gate is able to detect an object by printing to the Serial console
-    
+
 
     The circuit:
 
@@ -26,7 +26,7 @@ void setup() {
 
 void loop() {
     // Prints whether the object is in the gate or not
-    bool present = gate.ObjectPresent();
+    bool present = gate.objectPresent();
     Serial.println(present);
 
     if (present){
