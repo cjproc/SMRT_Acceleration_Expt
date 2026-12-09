@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+function bugfix_ArduinoLintIssue905() {
+  find -name sketch.yaml | xargs -I % sed -i 's/^\([[:space:]]*-[[:space:]]*dir:\)/# \1/' %
+}
+
+function restore_ArduinoLintIssue905() {
+  find -name sketch.yaml | xargs -I % sed -i 's/^# \([[:space:]]*-[[:space:]]*dir:\)/\1/' %
+}
+
+if [ "$1" == "restore" ]; then
+  restore_ArduinoLintIssue905
+else
+  bugfix_ArduinoLintIssue905
+fi
