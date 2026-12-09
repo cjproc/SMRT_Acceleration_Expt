@@ -38,6 +38,6 @@ while true; do
     # If it failed, don't run the monitor so can see the error log, instead just watch
     watcher
   } && {
-    arduino-cli monitor
+    arduino-cli monitor "$SKETCH"
   }
 done
