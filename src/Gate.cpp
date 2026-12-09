@@ -15,22 +15,36 @@ void Gate::setup(){
     Serial.println("\nSetting up gate: " + gate_name);
     Serial.println("\tdetector pin: " + String(detector_pin));
     Serial.println("\temitter pin: " + String(emitter_pin));
-    
+
     // TODO include pin setup
 }
 
 // Raw functions which give access to the transmitter and receiver input/output
 void Gate::pulseIR(){
-    delay(IR_PULSE_TIME); // FAKED
+    delayMicroseconds(IR_PULSE_TIME); // FAKED
 }
 
-void Gate::pauseIR(){ 
-    delay(IR_PAUSE_TIME); // FAKED
+void Gate::pauseIR(){
+    delayMicroseconds(IR_PAUSE_TIME); // FAKED
 }
 
 bool Gate::readIR(){
     // Perform a single digital read of the IR detector
-    return random(0,5) > 0; // FAKED
+    delayMicroseconds(50);
+
+    // Flip the value randomly simulates suddenly arriving after a long
+    // wait then quickly leaving
+    if (!objectIsPresent){
+        if (random(0,100) == 0){
+            objectIsPresent = true;
+        }
+    } else {
+        if (random(0,20) == 0){
+            objectIsPresent = false;
+        }
+    }
+
+    return objectIsPresent; // FAKED
 }
 
 
@@ -40,16 +54,16 @@ bool Gate::IRDetected(){
     return readIR()==IR_DETECTOR_ACTIVE_STATE;
 }
 
-bool Gate::ObjectPresent(){
+bool Gate::objectPresent(){
     // Take a bunch of samples until any zero is detected, then break
     // Returns true if ir is detected (opposite to the detector raw read-out value)
     for (int i=0; i<IR_READ_SAMPLES_MAX; i++){
         pulseIR();
-        if (IRDetected()){ 
-            return false; 
+        if (IRDetected()){
+            return true;
         }
     }
-    return true;
+    return false;
 }
 
 void Gate::waitForGateAligned(){
@@ -57,13 +71,13 @@ void Gate::waitForGateAligned(){
 }
 
 unsigned long Gate::waitForObjectToEnter(){
-    while (!ObjectPresent());
+    while (!objectPresent()){delay(25);};
     enterTimeUs = micros(); // Marks the time the object entered
     return enterTimeUs;
 }
 
 unsigned long Gate::waitForObjectToExit(){
-    while (ObjectPresent());
+    while (objectPresent()){delay(25);};
     exitTimeUs = micros(); // Marks the time the object exited
     return exitTimeUs;
 }
