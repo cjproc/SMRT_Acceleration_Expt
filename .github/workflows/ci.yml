@@ -30,6 +30,7 @@ jobs:
       - name: Arduino Lint
         uses: arduino/arduino-lint-action@v3
         with:
+          library-manager: update
           compliance: strict
           project-type: all
 
