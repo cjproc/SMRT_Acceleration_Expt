@@ -30,6 +30,8 @@ Install guide for [Arduino CLI](https://arduino.github.io/arduino-cli/1.6/comman
 
 ## Usage
 
+![diagram](extras/Diagram.png)
+
 This shows a two gate experiment which can be modified as needed:
 
 ``` cpp
