@@ -1,0 +1,16 @@
+/**************************************************************************/
+/*!
+ *  @brief  Provide a summary which is one line at most
+ *
+ *  Followed by optional text body describing how it operates in more depth
+ *  Please refer to the writing and library style guides for what to include
+ *  (generally assume the reader is a smart non-coder.)
+ *
+ *  @param  distance The distance between the sensors.
+ *  @param  startTime  The time it is expected to pass.
+ *  @return The distance in centimetres.
+ */
+/**************************************************************************/
+float Gate::measureDistanceCm(int distance, float startTime = 0) {
+  // ...
+}

@@ -19,11 +19,12 @@ If you think something could be changed, [create a new issue](https://github.com
 - If you can, create a minimum case which causes the issue - remove everything else
 
 
+
 ### Conditions for merging Pull Requests:
 
-- The code must pass CI
+- The code must pass [CI](https://github.com/cjproc/SMRT_Acceleration_Expt/actions) (get a green tick)
 
-- We reserve the right not to merge code even if substantial effort went into producing it. We will provide reasonable feedback until it is up to merge stanard 
+- We reserve the right not to merge code even if substantial effort went into producing it. We will provide reasonable feedback until it aligns with our requirements 
 
 
 
@@ -36,3 +37,4 @@ If you think something could be changed, [create a new issue](https://github.com
 ### Please see the checklists for contributing to this project:
 
 - [Adding a new example sketch](./extras/developers/Checklist-for-adding-a-new-example-sketch.md)
+- [Contributing to source code](./extras/developers/Checklist-for-contributing-source-code.md)
