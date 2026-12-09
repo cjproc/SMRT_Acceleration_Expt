@@ -5,7 +5,7 @@
  * Run `bin/sm.run` to compile and upload it
  *
  * */
-#include "src/SMRT_Acceleration_Expt.h"
+#include <SMRT_Acceleration_Expt.h>
 
 void loop(){
   Serial.println("Custom loop: run time "+String(millis()/1000)+"s");

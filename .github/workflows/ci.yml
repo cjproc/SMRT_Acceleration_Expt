@@ -24,11 +24,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Apply bugfix issue 905
+        run: bin/sm.apply-bugfix-issue905
+
       - name: Arduino Lint
         uses: arduino/arduino-lint-action@v3
         with:
+          library-manager: update
           compliance: strict
           project-type: all
+
+      - name: Restore bugfix issue 905
+        run: bin/sm.apply-bugfix-issue905 restore
 
       - name: Install Arduino CLI
         uses: arduino/setup-arduino-cli@v2

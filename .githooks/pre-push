@@ -5,3 +5,9 @@ do
         exit 1
     fi
 done
+
+bin/sm.lint || {
+  RED='\033[31m'
+  END='\033[0m'
+  echo -e "${RED}Error: Linter returned non-zero code${END}"
+}
