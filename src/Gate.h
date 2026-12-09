@@ -11,7 +11,7 @@ public:
     bool IRDetected();
 
     void waitForGateAligned();
-    bool ObjectPresent();
+    bool objectPresent();
     unsigned long waitForObjectToEnter();
     unsigned long waitForObjectToExit();
     unsigned long measureElapsedTimeUs();
@@ -39,6 +39,9 @@ public:
     // These values can be used to calculate the inter-gate time
     unsigned long enterTimeUs;
     unsigned long exitTimeUs;
+
+    // Fake object presence
+    bool objectIsPresent = false;
 };
 
 #endif
