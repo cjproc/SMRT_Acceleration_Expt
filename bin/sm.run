@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Run this script from the root. It assumes that device/port/serial baud etc are already
 # configured using e.g. sketch.yaml (this should be found in the root.)
+SKETCH="${1:-$SM_DEFAULT_SKETCH}"
 set -ex
-arduino-cli compile --library .
-arduino-cli upload
-arduino-cli monitor
+arduino-cli compile --library . "$SKETCH"
+arduino-cli upload "$SKETCH"
+arduino-cli monitor "$SKETCH"
