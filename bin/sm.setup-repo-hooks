@@ -1,3 +1,5 @@
 #!/usr/bin/env bash
+# Run this script to enable git hooks to read from the .githooks directory
+# Different git hooks run whenever an event happens in git: add, commit, push, etc.
+# You can run `git config --global core.hooksPath .githooks` to make this persistent
 git config core.hooksPath .githooks
-
