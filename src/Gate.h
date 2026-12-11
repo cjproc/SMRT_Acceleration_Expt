@@ -1,27 +1,13 @@
 #pragma once
 
-#define DETECTOR_ACTIVE_STATE LOW
-#define NO_IR_MEANS_DETECT true
-#define BEAM_BREAK_MODE NO_IR_MEANS_DETECT
-#define BEAM_REFLECT_MODE !NO_IR_MEANS_DETECT
-
-#define IR_SEND_DUTY_CYCLE_PERCENT 1
+#include "GateConfig.h"
 
 
 
 class IRsend;
 
-class Detector {
-public:
-    int detector_pin;
+#include "Detector.h"
 
-    Detector(int p);
-    void begin();
-
-    bool readState();
-    bool detectorActive();
-    bool recvBurst();
-};
 
 class Gate {
 public:
