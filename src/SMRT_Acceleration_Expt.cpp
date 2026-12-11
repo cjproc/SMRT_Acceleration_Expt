@@ -1,9 +1,5 @@
 #include "SMRT_Acceleration_Expt.h"
 
-Gate gate1(2, 3);
-Gate gate2(4, 5);
-
-
 // The following functions are weak symbols are overwitten by user definitions of loop
 // and setup. They provide a way to automatically set up an experiment to minimise the
 // amount of setup required to access the library's features
@@ -28,3 +24,7 @@ void __attribute__((weak)) loop() {
     Serial.println("Finished.");
     user_wait();
 }
+
+
+Gate gate1(2, 3);
+Gate gate2(4, 5);
