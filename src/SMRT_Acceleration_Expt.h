@@ -1,12 +1,9 @@
-#ifndef SMRT_Acceleration_Expt_H
-#define SMRT_Acceleration_Expt_H
+#pragma once
 
 #include <Arduino.h>
-
-// Include other public headers if needed
 #include "Gate.h"
 #include "Display.h"
+#include "User.h"
 
-// Include helper functions
-
-#endif
+extern Gate gate1; // Allow user to import default instances
+extern Gate gate2;
