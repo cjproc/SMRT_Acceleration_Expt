@@ -10,13 +10,13 @@ const int gate2Tx = 5; // IR LED pin
 Gate gate1(gate1Rx, gate1Tx);
 Gate gate2(gate2Rx, gate2Tx);
 
+
 void user_wait(){
     Serial.println("[enter] to continue ");
     while (Serial.read() != '\n') {
         while (Serial.available() == 0) {}
     }
 }
-
 
 
 // The following functions are weak symbols are overwitten by user definitions of loop

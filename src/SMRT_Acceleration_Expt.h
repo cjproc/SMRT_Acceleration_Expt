@@ -2,8 +2,9 @@
 
 #include <Arduino.h>
 #include <IRremote.h>
-#include "Display.h"
 #include <digitalWriteFast.h>
+
+#include "Display.h"
 
 #define DETECTOR_ACTIVE_STATE LOW
 #define NO_IR_MEANS_DETECT true
@@ -12,51 +13,67 @@
 
 #define IR_SEND_DUTY_CYCLE_PERCENT 1
 
+#ifndef DETECTOR_H
+#define DETECTOR_H
 
 class Detector {
-    public:
-        int detector_pin;
-        Detector(int p){
-            detector_pin = p;
-        };
+public:
+    int detector_pin;
 
-        bool readState(){
-            return digitalReadFast(detector_pin);
-        }
+    Detector(int p);
 
-        bool detectorActive(){
-            return readState() == DETECTOR_ACTIVE_STATE;
-        }
-
-        bool recvBurst(){
-
-            const int n_samples_max = 100;
-            int ir_detected_arr[n_samples_max];
-            int n_samples_taken = 0;
-            bool detectorIsActive = detectorActive();
-            bool ir_detected_latch = false;
-            for (int i=0; i<n_samples_max; i++){
-                bool detectorIsActive = detectorActive();
-                n_samples_taken++;
-                ir_detected_arr[i] = detectorIsActive;
-                if(detectorActive()){
-                    ir_detected_latch = true;
-                    break;
-                };
-            }
-
-            const bool debug = false;
-            if (debug){
-                for (int i=0; i<n_samples_taken; i++){
-                    Serial.print(ir_detected_arr[i]);
-                }
-                Serial.println("");
-            }
-
-            return ir_detected_latch;
-        }
-
+    bool readState();
+    bool detectorActive();
+    bool recvBurst();
 };
+
+#endif
+
+Detector::Detector(int p) {
+    detector_pin = p;
+}
+
+bool Detector::readState() {
+    return digitalReadFast(detector_pin);
+}
+
+bool Detector::detectorActive() {
+    return readState() == DETECTOR_ACTIVE_STATE;
+}
+
+bool Detector::recvBurst() {
+    const int n_samples_max = 100;
+    int ir_detected_arr[n_samples_max];
+    int n_samples_taken = 0;
+    bool ir_detected_latch = false;
+
+    for (int i = 0; i < n_samples_max; i++) {
+        bool detectorIsActive = detectorActive();
+
+        n_samples_taken++;
+        ir_detected_arr[i] = detectorIsActive;
+
+        if (detectorIsActive) {
+            ir_detected_latch = true;
+            break;
+        }
+    }
+
+    const bool debug = false;
+
+    if (debug) {
+        for (int i = 0; i < n_samples_taken; i++) {
+            Serial.print(ir_detected_arr[i]);
+        }
+        Serial.println("");
+    }
+
+    return ir_detected_latch;
+}
+
+
+
+
 
 struct Gate {
     IRsend transmitter;
