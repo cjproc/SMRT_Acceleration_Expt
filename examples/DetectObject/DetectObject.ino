@@ -14,19 +14,16 @@
 */
 #include "SMRT_Acceleration_Expt.h"
 
-Gate gate;
-
 void setup() {
     Serial.begin(115200);
     pinMode(LED_BUILTIN, OUTPUT);
 
-
-    gate.setup();
+    gate1.begin();
 }
 
 void loop() {
     // Prints whether the object is in the gate or not
-    bool present = gate.objectPresent();
+    bool present = gate1.objectIsDetected();
     Serial.println(present);
 
     if (present){
