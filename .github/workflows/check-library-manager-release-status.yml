@@ -1,5 +1,5 @@
 ---
-name: Run workflow
+name: Check releases
 
 on:
   workflow_dispatch:
