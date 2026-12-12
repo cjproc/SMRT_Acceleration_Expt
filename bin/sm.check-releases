@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+library_name=SMRT_Acceleration_Expt
+log_url="https://downloads.arduino.cc/libraries/logs/github.com/cjproc/$library_name/"
+log_cache="library-manager.log"
+index_cache="library_index.json"
+
+# Utils
+error() {
+  # Track the number of errors logged
+  error_state=${error_state:-0}
+  ((error_state++))
+  RED='\033[31m'
+  END='\033[0m'
+  echo -e "${RED}$*${END}"
+}
+
+# Application functions
+function get_latest_repo_tag() {
+  git tag | tail -n 1
+}
+
+function get_library_manager_logs() {
+  local cache=$log_cache
+  if [[ ! -f $cache ]]; then
+    curl "$log_url" 2>/dev/null >"$log_cache"
+  fi
+  cat $cache
+}
+
+function check_release_detected() {
+  # If the tag is not yet found, fail
+  local latest_tag="$(get_latest_repo_tag)"
+  if ! get_library_manager_logs | grep -F "$latest_tag" >/dev/null; then
+    return 1
+  fi
+}
+
+function check_release_error() {
+  local latest_tag="$(get_latest_repo_tag)"
+  # Check the line after "Checking out tag: x.y.z"
+  # Explicit grep because "x.y.z"" still matches "xaybz"
+  if get_library_manager_logs | grep -FA 1 "Checking out tag: $latest_tag" | tail -n 1 | grep "found errors" >/dev/null; then
+    return 1
+  fi
+}
+
+function check_logs_complete(){
+    # Sometimes the logs are not complete
+    # Check for strings indicating a complete log
+    test
+}
+
+function check_exit_error() {
+  # Search log for existence of tag
+  exit_string="Error syncing library"
+  if get_library_manager_logs | grep "$exit_string" >/dev/null; then
+    return 1
+  fi
+}
+
+function check_log_timestamp() {
+  local timestamp="$(get_library_manager_logs |
+    grep -E '^[0-9]{4}/[0-9]{2}/[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}' |
+    tail -n 1 |
+    awk '{print $1, $2}')"
+
+  timestamp_epoch=$(date -d "$timestamp" +%s)
+  now_epoch=$(date +%s)
+
+  elapsed=$((now_epoch - timestamp_epoch))
+
+  echo "Time since last check ($timestamp): $((elapsed / 86400)) days, $((elapsed % 86400 / 3600)) hours, $((elapsed % 3600 / 60)) minutes, $((elapsed % 60)) seconds"
+}
+
+function get_library_index(){
+  # By default git tag uses alphabetical order, but semantic versioning means last is latest
+  cache=$index_cache
+  if [[ ! -f $cache ]]; then
+      curl -fsSL "https://downloads.arduino.cc/libraries/library_index.json" > $cache
+  fi
+  cat $cache
+}
+
+function check_release_available(){
+  local release_version="$(get_latest_repo_tag)"
+
+  # If release is not found in the json, raise an error
+  if ! get_library_index \
+      | jq -e --arg name "$library_name" \
+        --arg version "$release_version" \
+        '.libraries[] | select(.name == $name and .version == $version)' >/dev/null; then
+            return 1
+  fi
+}
+
+
+# Main application
+check_log_timestamp
+
+check_release_detected || {
+  error Latest tag not detected by Library Manager
+}
+
+check_release_error || {
+  error Latest release failed Library Manager checks
+}
+
+check_exit_error || {
+  error Library Manager exited with error code
+}
+
+check_release_available || {
+  error Latest release not found in Library Index
+}
+
+if [[ $error_state -gt 0 ]]; then
+    echo failure
+    exit 1
+fi
+
+echo success
