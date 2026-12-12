@@ -1,0 +1,12 @@
+---
+name: Run workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Execute
+        run: echo "Workflow triggered!"
