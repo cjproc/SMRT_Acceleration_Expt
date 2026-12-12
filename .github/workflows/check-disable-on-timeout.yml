@@ -1,0 +1,20 @@
+---
+name: Release check disabler
+
+on:
+  schedule:
+    - cron: '*/5 * * * *' # Run frequently enough to debug
+
+permissions:
+  actions: write # Needed to update the workflow from inside the workflow
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disable the release checker
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/check-library-manager-release-status.yml/disable"
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/check-disable-on-timeout.yml/disable"
