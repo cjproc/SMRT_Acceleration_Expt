@@ -11,8 +11,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Get tags
+        if: always()
+        run: git tag
+
+      - name: Get tags
+        if: always()
+        run: git tag
+
+      - name: Describe Tags
+        run: |
+          git fetch --prune --unshallow
+          latest_tag=$(git describe --tags --abbrev=0 HEAD~)
+          echo "Latest Tag: $latest_tag"
+
       - name: Get latest tag
-        id: latest_tag
         if: always()
         run: |
           TAG=$(git describe --tags --abbrev=0)
