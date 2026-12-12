@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+set -x
+
 library_name=SMRT_Acceleration_Expt
 log_url="https://downloads.arduino.cc/libraries/logs/github.com/cjproc/$library_name/"
 log_cache="library-manager.log"
