@@ -1,0 +1,23 @@
+---
+# This workflow is triggered when a release is made in this repository. It begins the
+# Library Manager release checking process by enabling the checker. It also enables
+# the workfow which will end the checking process since it should take less than a day.
+name: Release check enabler
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  actions: write
+
+jobs:
+  enable:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start post release checks
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/check-library-manager-release-status.yml/enable"
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/check-disable-on-timeout.yml/enable"

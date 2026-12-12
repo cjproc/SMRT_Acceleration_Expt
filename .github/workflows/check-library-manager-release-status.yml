@@ -1,0 +1,29 @@
+---
+# This workflow checks outputs from the Library Manager system to see whether
+# the latest release (from this repository) has been accepted and is available
+# through the Arduino system
+name: Check releases
+
+on:
+  schedule:
+    - cron: '36 * * * *' # Run frequently enough to debug
+
+permissions:
+  actions: write # Needed to update the workflow from inside the workflow
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Get git tags as well
+
+      - name: Check Arduino services for current releases
+        run: bash bin/sm.check-releases # reads git tags
+
+      - name: Disable if the release check succeeded
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/check-library-manager-release-status.yml/disable"
