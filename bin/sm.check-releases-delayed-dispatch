@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 test $github_token || {
-echo 'GitHub Personal Access Token environment variable not set
+  echo 'GitHub Personal Access Token environment variable not set
 
 Two ways to pass it to this script:
 
@@ -18,24 +18,30 @@ Generate a token here: https://github.com/settings/personal-access-tokens/new
 '
 }
 
-function request(){
-    # https://docs.github.com/en/rest/actions/workflows?apiVersion=2026-03-10#create-a-workflow-dispatch-event
-    test $1 || {
-        echo command needed: enable, disable, dispatches
-        return 1
-    }
-    cmd="$1"
-    owner=cjproc
-    repo=SMRT_Acceleration_Expt
-    workflow_id=check-library-manager-release-status.yml
-    curl -L \
-        -X POST \
-        -H "Accept: application/vnd.github+json" \
-        -H "Authorization: Bearer $github_token" \
-        -H "X-GitHub-Api-Version: 2026-03-10" \
-        "https://api.github.com/repos/$owner/$repo/actions/workflows/$workflow_id/$cmd" \
-        -d '{"ref":"master""}'
+function request() {
+  # https://docs.github.com/en/rest/actions/workflows?apiVersion=2026-03-10#create-a-workflow-dispatch-event
+  test $1 || {
+    echo command needed: enable, disable, dispatches
+    return 1
+  }
+  cmd="$1"
+  owner=cjproc
+  repo=SMRT_Acceleration_Expt
+  workflow_id=check-library-manager-release-status.yml
+  if [[ $cmd == dispatches ]]; then
+    reqtype=POST
+  else
+    reqtype=PUT
+  fi
+  curl -L \
+    -X $reqtype \
+    -H "Accept: application/vnd.github+json" \
+    -H "Authorization: Bearer $github_token" \
+    -H "X-GitHub-Api-Version: 2026-03-10" \
+    "https://api.github.com/repos/$owner/$repo/actions/workflows/$workflow_id/$cmd" \
+    -d '{"ref":"master""}'
 }
 
-
-request dispatches
+default_cmd=dispatches
+cmd="${1:-$default_cmd}"
+request $cmd

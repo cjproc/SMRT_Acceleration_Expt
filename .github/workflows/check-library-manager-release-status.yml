@@ -18,15 +18,13 @@ jobs:
         with:
           fetch-depth: 0 # Get git tags as well
 
-      - name: Check current releases
-        if: always()
-        run: bash bin/sm.check-releases
+      - name: Check Arduino services for current releases
+        run: bash bin/sm.check-releases # reads git tags
 
-      - name: Disable future scheduled runs
-        if: always() # TODO remove this when verified
+      - name: Disable if the release check succeeded
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh api \
             --method PUT \
-            "repos/${GITHUB_REPOSITORY}/actions/workflows/check-library-manager-release-status.yml/disable" \
+            "repos/${GITHUB_REPOSITORY}/actions/workflows/check-library-manager-release-status.yml/disable"
