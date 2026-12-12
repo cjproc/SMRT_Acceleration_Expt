@@ -8,5 +8,17 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Execute
-        run: echo "Workflow triggered!"
+      - name: Check installed programs
+        if: always()
+        run: |
+            # Check if we can easily access gh api
+            command -v gh
+            # Check if we can parse json
+            command -v jq
+
+      - name: Check current releases
+        if: always()
+        run: bash bin/sm.check-releases
+
+      - name: Check current releases
+        run:  echo Success. Disabling workflow
