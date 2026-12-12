@@ -21,10 +21,10 @@ jobs:
       - name: Check Arduino services for current releases
         run: bash bin/sm.check-releases # reads git tags
 
-      - name: Disable if the release check succeeded
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh api \
-            --method PUT \
-            "repos/${GITHUB_REPOSITORY}/actions/workflows/check-library-manager-release-status.yml/disable"
+      #- name: Disable if the release check succeeded
+      #  env:
+      #    GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      #  run: |
+      #    gh api \
+      #      --method PUT \
+      #      "repos/${GITHUB_REPOSITORY}/actions/workflows/check-library-manager-release-status.yml/disable"
