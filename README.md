@@ -1,11 +1,22 @@
 # SMRT_Acceleration_Expt Library
 
-This is a library for running the acceleration experiment.
+This is a library for running school science class acceleration experiment.
 
 > [NOTE]
 > **Work in Progress**
 >
 > This library is currently under development. Features and APIs are subject to change.
+
+
+## Features
+
+- Wait for IR gate alignment before experiment
+- Single-interrupt IR gate timers 
+- Beam-break or beam-reflect mode selection
+- Experiment repeats
+- Detector noise tolerance
+- Interval, speed, and acceleration calculated on chip
+- Outputs shown on display (I2C) and serial (USB) (either can be left out.)
 
 
 
@@ -18,57 +29,21 @@ Install guide for [Arduino IDE v2](https://docs.arduino.cc/software/ide-v2/tutor
 Install guide for [Arduino CLI](https://arduino.github.io/arduino-cli/1.6/commands/arduino-cli_lib/#examples).
 
 
-
-## Features
-
-- IR gate alignment
-- IR gate timer
-- Interval calculations
-- Show results over serial and I2C display
-
-
-
 ## Usage
 
-![diagram](extras/Diagram.drawio.png)
+This library offers a default experiment which works by simply including the library in a blank sketch. You don't even need to write `setup` and `loop`. Just download the library then write this sketch:
 
-This shows a two gate experiment which can be modified as needed:
-
-``` cpp
+``` cpp title=sketch01.ino
+// This is the entire sketch
 #include <SMRT_Acceleration_Expt.h>
-
-Display display;
-Gate gate1(2, 3, "gate1");
-Gate gate2(4, 5, "gate2");
-
-void setup(){
-    Serial.begin(115200);
-    display.begin();
-    gate1.setup();
-    gate2.setup();
-}
-
-void loop(){
-    // This makes sure the IR is detected before running the measurement
-    gate1.waitForGateAligned(); 
-    gate2.waitForGateAligned();
-
-    Serial.println("Waiting for object");
-    
-    // Waits for an object to pass through and returns the traversal time
-    unsigned long gate1_time_us = gate1.measureElapsedTimeUs(); 
-    unsigned long gate2_time_us = gate2.measureElapsedTimeUs();
-
-    // Calculates the interval between gates
-    unsigned long inter_time_us = gate2.enterTimeUs - gate1.enterTimeUs; 
-
-    Serial.println("Showing results");
-
-    display.show_results(
-        gate1_time_us,
-        gate2_time_us,
-        inter_time_us
-    );
-}
-
+// This is the entire sketch
 ```
+
+> ![diagram](extras/Diagram.drawio.png)
+> **Diagram:** This shows the standard setup with a trolley passing through two infra-red beam gates (when the object breaks the beam, this is a beam-break configuration.)
+
+
+
+### Examples
+
+For further applications, please see the [examples](examples/).
