@@ -10,6 +10,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with: # Get git tags as well
+          fetch-depth: 0
 
       - name: Get tags
         if: always()
