@@ -3,7 +3,7 @@ name: Release check disabler
 
 on:
   schedule:
-    - cron: '40 21 * * *' # Run frequently enough to debug
+    - cron: '40 20 * * *' # Run frequently enough to debug
 
 permissions:
   actions: write # Needed to update the workflow from inside the workflow
