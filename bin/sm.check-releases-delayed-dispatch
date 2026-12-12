@@ -18,9 +18,13 @@ Generate a token here: https://github.com/settings/personal-access-tokens/new
 '
 }
 
-
-function trigger_dispatches_event(){
+function request(){
     # https://docs.github.com/en/rest/actions/workflows?apiVersion=2026-03-10#create-a-workflow-dispatch-event
+    test $1 || {
+        echo command needed: enable, disable, dispatches
+        return 1
+    }
+    cmd="$1"
     owner=cjproc
     repo=SMRT_Acceleration_Expt
     workflow_id=check-library-manager-release-status.yml
@@ -29,9 +33,9 @@ function trigger_dispatches_event(){
         -H "Accept: application/vnd.github+json" \
         -H "Authorization: Bearer $github_token" \
         -H "X-GitHub-Api-Version: 2026-03-10" \
-        "https://api.github.com/repos/$owner/$repo/actions/workflows/$workflow_id/dispatches" \
+        "https://api.github.com/repos/$owner/$repo/actions/workflows/$workflow_id/$cmd" \
         -d '{"ref":"master""}'
 }
 
 
-trigger_dispatches_event
+request dispatches
