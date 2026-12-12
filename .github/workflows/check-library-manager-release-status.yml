@@ -10,37 +10,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with: # Get git tags as well
-          fetch-depth: 0
-
-      - name: Get tags
-        if: always()
-        run: git tag
-
-      - name: Get tags
-        if: always()
-        run: git tag
-
-      - name: Describe Tags
-        run: |
-          git fetch --prune --unshallow
-          latest_tag=$(git describe --tags --abbrev=0 HEAD~)
-          echo "Latest Tag: $latest_tag"
-
-      - name: Get latest tag
-        if: always()
-        run: |
-          TAG=$(git describe --tags --abbrev=0)
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "Latest tag: $TAG"
-
-      - name: Check installed programs
-        if: always()
-        run: |
-            # Check if we can easily access gh api
-            command -v gh
-            # Check if we can parse json
-            command -v jq
+        with:
+          fetch-depth: 0 # Get git tags as well
 
       - name: Check current releases
         if: always()
