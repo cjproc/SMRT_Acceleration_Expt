@@ -2,7 +2,12 @@
 name: Check releases
 
 on:
+  schedule:
+    - cron: '* * * * *' # Run frequently enough to debug
   workflow_dispatch:
+
+permissions:
+  actions: write # Needed to update the workflow from inside the workflow
 
 jobs:
   run:
@@ -17,5 +22,11 @@ jobs:
         if: always()
         run: bash bin/sm.check-releases
 
-      - name: Check current releases
-        run:  echo Success. Disabling workflow
+      - name: Disable future scheduled runs
+        if: always() # TODO remove this when verified
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api \
+            --method PUT \
+            "repos/${GITHUB_REPOSITORY}/actions/workflows/check-library-manager-release-status.yml/disable" \
