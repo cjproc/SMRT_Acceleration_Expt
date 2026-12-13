@@ -1,19 +1,27 @@
 # Checklist for creating a new release
 
-- Update the source code merge it normally.
+Before creating a release:
+
+- Update the source code and merge it normally.
 - Go through the contribution checklists.
-- Create a new release branch off of `master` called `release-x.y.z` (double check the version in properties.)
+
+
+To create the release:
+
+- Create a branch called `release-x.y.z` off `master` (double check the version in properties.)
 - Increment the version to `x.y.z` in the (properties)[/library.properties] file.
-  - This library follows semantic versioning (`x` - major/breaking, `y` - minor/new feature, `z` - bug fix/same API)
-- Commit with `git commit -m "Release x.y.z"`.
+- Commit with `git commit -m "Update Library version to x.y.z"`.
 - Push with `git push origin`.
-- Tag the current commit with `git tag x.y.z`
-- Push the tag with `git push origin x.y.z`A (verify with `git ls-remote --tags origin`)
-- Create a Pull Request for the release branch in GitHub.
+- Create a Pull Request for the branch in GitHub.
+- Perform any necessary changes
+- Create a new empty commit with message "Release x.y.z" (use --allow-empty)
+- Tag the commit with `git tag x.y.z`
+- Push the tag with `git push origin x.y.z` (verify with `git ls-remote --tags origin`)
 - Go to [New Releases](https://github.com/cjproc/SMRT_Acceleration_Expt/releases/new)
 - Create a release with the following:
   - Tag: x.y.z (Existing tag)
   - Release title: "Release x.y.z"
   - Release notes: Anything suitable
 - Click **Publish release**
-- Check for updates on [Arduino Libraries](https://docs.arduino.cc/libraries/smrt_acceleration_expt/) (the release manager checks every hour)
+- It should be picked up by Actions, and by the Arduino Library Manager service.
+- Pay attention to the logs if there are any failures - this can take an hour or more to propagate.
