@@ -5,7 +5,7 @@
 
 // Experiment setup
 const bool SHOW_RESULT_SPEED = true;
-const bool SHOW_RESULT_ACCEL = false;
+const bool SHOW_RESULT_ACCEL = true;
 
 struct Configs {
     float cardLengthMetres;
