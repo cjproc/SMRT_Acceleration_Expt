@@ -186,18 +186,18 @@ void i2c_display(Results results){
       display_gridPrint(0, 1, " Speed(m/s)");
 
       // Gate 1
-      display_gridPrint(1, 0, "1 "+to_standard_form(results.gate1Seconds));
+      display_gridPrint(1, 0, "1 "+to_standard_form(results.gate1Seconds)); // Time in gate 1
 
       if (SHOW_RESULT_SPEED){
-        display_gridPrint(1, 1, " "+to_standard_form(results.speed1MPS));
+        display_gridPrint(1, 1, " "+to_standard_form(results.speed1MPS)); // Speed at gate 1
       } else {
         display_gridPrint(1, 1, " ?????????");
       }
 
-      display_gridPrint(2, 0, "2 "+to_standard_form(results.gate2Seconds));
+      display_gridPrint(2, 0, "2 "+to_standard_form(results.gate2Seconds)); // Time in gate 2
 
       if (SHOW_RESULT_SPEED){
-        display_gridPrint(2, 1, " "+to_standard_form(results.speed2MPS));
+        display_gridPrint(2, 1, " "+to_standard_form(results.speed2MPS)); // Speed at gate 2
       } else {
         display_gridPrint(2, 1, " ?????????");
       }
