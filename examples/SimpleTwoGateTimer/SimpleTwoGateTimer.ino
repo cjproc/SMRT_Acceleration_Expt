@@ -1,5 +1,11 @@
 #include <SMRT_Acceleration_Expt.h>
 
+void show_results(
+    unsigned long gate1_time_us,
+    unsigned long gate2_time_us,
+    unsigned long inter_time_us
+);
+
 
 void setup(){
     Serial.begin(115200);
@@ -35,4 +41,25 @@ void loop(){
         gate2_time_us,
         inter_time_us
     );
+}
+
+
+void show_results(
+    unsigned long gate1_time_us,
+    unsigned long gate2_time_us,
+    unsigned long inter_time_us
+){
+    // Format and display the results
+    Serial.print("\tGate1 time: ");
+    Serial.print(to_standard_form((float)gate1_time_us/1000000));
+    Serial.println("s");
+
+    Serial.print("\tGate2 time: ");
+    Serial.print(to_standard_form((float)gate2_time_us/1000000));
+    Serial.println("s");
+
+    Serial.print("\tInter time: ");
+    Serial.print(to_standard_form((float)inter_time_us/1000000));
+    Serial.println("s");
+
 }
