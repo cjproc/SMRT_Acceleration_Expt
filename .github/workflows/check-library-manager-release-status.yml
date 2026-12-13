@@ -6,7 +6,7 @@ name: Check releases
 
 on:
   schedule:
-    - cron: '36 * * * *' # Run frequently enough to debug
+    - cron: '36 * * * *'
 
 permissions:
   actions: write # Needed to update the workflow from inside the workflow
@@ -26,4 +26,4 @@ jobs:
       - name: Disable if the release check succeeded
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/check-library-manager-release-status.yml/disable"
+        run: bash bin/sm.gh-disable-check-workflows

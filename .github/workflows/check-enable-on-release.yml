@@ -18,6 +18,4 @@ jobs:
       - name: Start post release checks
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/check-library-manager-release-status.yml/enable"
-          gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/check-disable-on-timeout.yml/enable"
+        run: bash bin/sm.gh-enable-check-workflows

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/check-library-manager-release-status.yml/disable"
+gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/check-disable-on-timeout.yml/disable"
