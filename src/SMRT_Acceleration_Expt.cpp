@@ -189,9 +189,9 @@ void i2c_display(Results results){
       display_gridPrint(1, 0, "1 "+to_standard_form(results.gate1Seconds));
 
       if (SHOW_RESULT_SPEED){
-        display_gridPrint(1, 1, " "+to_standard_form(results.speed1MPS)); // TODO obscure if the setting is false
+        display_gridPrint(1, 1, " "+to_standard_form(results.speed1MPS));
       } else {
-        display_gridPrint(1, 1, " ?????????"); // TODO obscure if the setting is false
+        display_gridPrint(1, 1, " ?????????");
       }
 
       display_gridPrint(2, 0, "2 "+to_standard_form(results.gate2Seconds));
