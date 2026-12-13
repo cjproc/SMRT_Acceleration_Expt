@@ -26,8 +26,6 @@ struct Results {
 const unsigned long MS_IN_SECONDS = 1000;
 const unsigned long US_IN_SECONDS = 1000000;
 
-
-String to_standard_form(double d, int decimal_places);
 void show_results(Results results);
 void serial_print(Results results);
 void i2c_display(Results results);
@@ -66,10 +64,9 @@ void __attribute__((weak)) setup() {
 }
 
 
-
-
 void __attribute__((weak)) loop() {
     Serial.println("Waiting for object");
+
 
     // The experiment
     unsigned long gate1_time_ms = gate1.measureObjectPresentTimeMs();
@@ -100,20 +97,6 @@ Gate gate1(2, 3);
 Gate gate2(4, 5);
 
 
-
-
-
-String to_standard_form(double d, int decimal_places = 3){
-  // Converts a number from e.g. 12345.678 to 1.234e4
-  // This allows us to show a large range of numerical results in a simple way
-  char buffer[20]; // must be large enough to store ASCII for number: 1.234e5 = 7 bytes + 1 terminal byte
-  // Higher precision means larger buffer
-  // dtostre(double __val, char * __s, unsigned char __prec, unsigned char __flags)
-  // e.g. dtostre(DOUBLE_NUMBER, CHAR_BUFFER_ARRAY, PRECISION, SETTINGS)
-  // DOUBLE_NUMBER - Must be a 32b double e.g.
-  // PRECISION - number of digits after the decimal point
-  return dtostre(d, buffer, decimal_places, 0);
-}
 
 void serial_print(Results results){
     // Format and display the results
@@ -154,6 +137,7 @@ void serial_print(Results results){
     Serial.println("m/s^2");
 
 }
+
 
 
 // Display pixel dimensions
