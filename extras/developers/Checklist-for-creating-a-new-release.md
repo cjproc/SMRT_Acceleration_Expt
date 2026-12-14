@@ -12,7 +12,7 @@ To create the release:
 - Increment the version to `x.y.z` in the (properties)[/library.properties] file.
 - Commit with `git commit -m "Update Library version to x.y.z"`.
 - Push with `git push origin`.
-- Create a Pull Request for the branch in GitHub.
+- Create a Pull Request for the release branch in GitHub.
 - Perform any necessary changes
 - Create a new empty commit with message "Release x.y.z" (use --allow-empty)
 - Tag the commit with `git tag x.y.z`
@@ -25,3 +25,5 @@ To create the release:
 - Click **Publish release**
 - It should be picked up by Actions, and by the Arduino Library Manager service.
 - Pay attention to the logs if there are any failures - this can take an hour or more to propagate.
+
+| Note: We don't close release branches, only close the PR. This is to manage bugfixes on top of a major.minor release
