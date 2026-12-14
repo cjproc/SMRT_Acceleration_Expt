@@ -5,27 +5,90 @@ log_url="https://downloads.arduino.cc/libraries/logs/github.com/cjproc/$library_
 log_cache="library-manager.log"
 index_cache="library_index.json"
 
+
 # Utils
+RED='\033[31m'
+GREEN='\033[32m'
+END='\033[0m'
 error() {
   # Track the number of errors logged
   error_state=${error_state:-0}
   ((error_state++))
-  RED='\033[31m'
-  END='\033[0m'
   echo -e "${RED}$*${END}"
 }
 
+success(){
+    echo -e "${GREEN}$*${END}"
+}
+
+get_file_age_s(){
+    test "$1" || {
+        echo Filename required to get file age
+    }
+    local file_creation_unix="$(stat -c %W "$1")"
+    local now_unix=$(date +%s)
+    file_age_s=$(( $now_unix - $file_creation_unix ))
+    echo $file_age_s
+}
+
+# Track cache files to remove
+cleanup_list_file=$(mktemp)
+cleanup_later(){
+    echo "$1" >> $cleanup_list_file
+}
+cleanup(){
+    while read cf; do
+        \rm "$cf" || true
+    done<<< "$(cat ${cleanup_list_file} | sort | uniq)"
+}
+trap cleanup EXIT
+
+cache(){
+    test "$1" || {
+        echo Cache file required
+    }
+    test "$2" || {
+        echo Command required
+    }
+    local cache=$1
+    local cmd=$2
+    local max_cache_age=${3:-300}
+
+    if [[ -f "$cache" ]] && [[ $(get_file_age_s "$cache") -gt "$max_cache_age" ]]; then
+        echo Removing stale cache >&2
+        \rm "$cache"
+    fi
+
+    if [[ ! -f "$cache" ]]; then
+        bash -c "$cmd" >"$cache"
+    fi
+    # Redirect prevents contaminating output
+    cleanup_later "$cache" >&2
+    cat $cache
+}
+
+get_latest_repo_tag() {
+  cache tag "git tag | tail -n 1" 600
+}
+
+
 # Application functions
-function get_latest_repo_tag() {
-  git tag | tail -n 1
+function check_log_timestamp() {
+  local timestamp="$(get_library_manager_logs |
+    grep -E '^[0-9]{4}/[0-9]{2}/[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}' |
+    tail -n 1 |
+    awk '{print $1, $2}')"
+
+  timestamp_epoch=$(date -d "$timestamp" +%s)
+  now_epoch=$(date +%s)
+
+  elapsed=$((now_epoch - timestamp_epoch))
+
+  echo "Last check: $timestamp ($((elapsed / 86400))d $((elapsed % 86400 / 3600))h $((elapsed % 3600 / 60))m $((elapsed % 60))s ago)"
 }
 
 function get_library_manager_logs() {
-  local cache=$log_cache
-  if [[ ! -f $cache ]]; then
-    curl "$log_url" 2>/dev/null >"$log_cache"
-  fi
-  cat $cache
+  cache "$log_cache" 'curl '"$log_url"' 2>/dev/null' 600
 }
 
 function check_release_detected() {
@@ -59,27 +122,8 @@ function check_exit_error() {
   fi
 }
 
-function check_log_timestamp() {
-  local timestamp="$(get_library_manager_logs |
-    grep -E '^[0-9]{4}/[0-9]{2}/[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}' |
-    tail -n 1 |
-    awk '{print $1, $2}')"
-
-  timestamp_epoch=$(date -d "$timestamp" +%s)
-  now_epoch=$(date +%s)
-
-  elapsed=$((now_epoch - timestamp_epoch))
-
-  echo "Time since last check ($timestamp): $((elapsed / 86400)) days, $((elapsed % 86400 / 3600)) hours, $((elapsed % 3600 / 60)) minutes, $((elapsed % 60)) seconds"
-}
-
 function get_library_index() {
-  # By default git tag uses alphabetical order, but semantic versioning means last is latest
-  cache=$index_cache
-  if [[ ! -f $cache ]]; then
-    curl -fsSL "https://downloads.arduino.cc/libraries/library_index.json" >$cache
-  fi
-  cat $cache
+  cache "$index_cache" 'curl -fsSL "https://downloads.arduino.cc/libraries/library_index.json"' 600
 }
 
 function check_release_available() {
@@ -114,8 +158,7 @@ check_release_available || {
 }
 
 if [[ $error_state -gt 0 ]]; then
-  echo failure
   exit 1
 fi
 
-echo success
+success Success
