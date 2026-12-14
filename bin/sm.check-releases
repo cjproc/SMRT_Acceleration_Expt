@@ -50,9 +50,9 @@ cache(){
     test "$2" || {
         echo Command required
     }
-    local cache=$1
-    local cmd=$2
-    local max_cache_age=${3:-300}
+    local cache="$1"
+    local cmd="$2"
+    local max_cache_age="${3:-300}"
 
     if [[ -f "$cache" ]] && [[ $(get_file_age_s "$cache") -gt "$max_cache_age" ]]; then
         echo Removing stale cache >&2
@@ -111,7 +111,35 @@ function check_release_error() {
 function check_logs_complete() {
   # Sometimes the logs are not complete
   # Check for strings indicating a complete log
-  test
+
+  # Remove lines that are elements and newlines
+  # Find the final log line and check it
+  final_line="$(get_library_manager_logs | sed '/<[^>]*>/d' | sed '/^[[:space:]]*$/d' | tail -n 1)"
+
+  # Case: Logs tend to stop at the latest release (presumably to process them)
+  #   In this case it ends with "2026/12/14 15:49:43 Checking out tag: 0.3.0"
+  echo "$final_line" | grep "Checking out tag: $(get_latest_repo_tag)" && {
+      return 1
+  }
+
+  # Complete logs - If it's any of these return happy
+  # Ends with: already loaded, skipping
+  echo "$final_line" | grep "Release $library_name:$(get_latest_repo_tag) already loaded, skipping" && {
+      echo already loaded
+      return 0
+  }
+  # Ends with: Error syncing library: exit status
+  echo "$final_line" | grep "Error syncing library: exit status" && {
+      echo  error syncing
+      return 0
+  }
+  # Ends with: Linter results for projects
+  echo "$final_line" | grep "Linter results for projects" && {
+      echo linter results
+      return 0
+  }
+
+  return 1
 }
 
 function check_exit_error() {
@@ -143,6 +171,10 @@ check_log_timestamp
 
 check_release_detected || {
   error Latest tag not detected by Library Manager
+}
+
+check_logs_complete || {
+  error Log output is incomplete
 }
 
 check_release_error || {
