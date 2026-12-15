@@ -22,7 +22,7 @@ This is a library for running school science class acceleration experiment.
 
 ## Installation
 
-Upload to your Arduino in [one click](https://cjproc.github.io/SMRT_Acceleration_Expt/) via Web Browser (this will display a popup requesting access to serial devices which must be accepted.)
+Upload to your Arduino in [one click](https://cjproc.github.io/SMRT_Acceleration_Expt/) via Web Browser.
 
 Install through the Arduino IDE Library Manager by searching for `SMRT_Acceleration_Expt`.
 
