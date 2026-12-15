@@ -1,0 +1,13 @@
+<button id="connect">Connect Arduino</button>
+
+<script>
+document.getElementById("connect").onclick = async () => {
+    try {
+        const port = await navigator.serial.requestPort();
+        await port.open({ baudRate: 9600 });
+        alert("Arduino connected!");
+    } catch (error) {
+        console.error(error);
+    }
+};
+</script>
