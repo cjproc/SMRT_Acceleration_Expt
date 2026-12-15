@@ -51,21 +51,52 @@ bool Gate::objectIsDetected() {
     return means_object_detected;
 }
 
-//bool Gate::objectIsPresent(){
-//    // Due to noise, we cannot be certain that object "detected" means object is present.
-//    // This method applies reasoning to improve the correctness of the result
-//    return objectIsDetected();
-//}
-
 unsigned long Gate::waitForObjectState(bool object_in_gate) {
     // Returns the time that the state was detected
-    int poll_interval = 250; // the fastest with an acceptable error rate (~1min before the gate "detects" an object)
+    int poll_interval = 30; // the fastest with an acceptable error rate (~1min before the gate "detects" an object)
     //int poll_interval = 26; // the fastest it will go before the AGC in the detector suppresses output
-    while (objectIsDetected() != object_in_gate) {
-        delay(poll_interval);
+    //while (objectIsDetected() != object_in_gate) {
+    //    delay(poll_interval);
+    //}
+    //unsigned long eventTime = millis();
+    //return eventTime;
+
+
+    // Due to noise, we cannot be certain that object "detected" means object is present.
+    // This method applies reasoning to improve the correctness of the result
+    // Returns the time at which the object was first detected
+
+    bool present = !object_in_gate;
+    int detect_threshold = 2; // How sure do we want to be?
+
+
+    // This will repeatedly sample the detector and exit on
+    int detections = 0;
+    long first_detection_ms = 0;
+    long wait_until = millis() + poll_interval;
+    while(true){
+        delay(1000);
+        bool is_detected = objectIsDetected();
+        Serial.print(String(is_detected));
+        delay(1000);
+
+        if (is_detected == present){
+            detections++;
+            if (detections == 1){
+                first_detection_ms = millis();
+            }
+        } else {
+            detections = 0; // Reject object detected candidate if state flips back too rapidly
+        }
+
+        if (detections >= detect_threshold){
+            return first_detection_ms;
+        }
+
+        //while (millis() < wait_until);
+        //wait_until += poll_interval;
+        delay(poll_interval); // DEBUG
     }
-    unsigned long eventTime = millis();
-    return eventTime;
 }
 
 unsigned long Gate::waitForObjectToEnter() {

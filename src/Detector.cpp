@@ -35,7 +35,7 @@ bool Detector::recvBurst() {
         }
     }
 
-    const bool debug = false;
+    const bool debug = true;
 
     if (debug) {
         for (int i = 0; i < n_samples_taken; i++) {
