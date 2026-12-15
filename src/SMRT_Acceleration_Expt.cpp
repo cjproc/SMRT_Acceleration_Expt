@@ -3,9 +3,16 @@
 
 
 
+// Config pins
+const int configPinShowResultAccel = 6;
+const int configPinShowResultSpeed = 7;
+
+
+
 // Experiment setup
-const bool SHOW_RESULT_SPEED = true;
-const bool SHOW_RESULT_ACCEL = true;
+bool SHOW_RESULT_SPEED = false;
+bool SHOW_RESULT_ACCEL = false;
+
 
 struct Configs {
     float cardLengthMetres;
@@ -22,6 +29,8 @@ struct Results {
 };
 
 
+
+
 // Scientific numbers
 const unsigned long MS_IN_SECONDS = 1000;
 const unsigned long US_IN_SECONDS = 1000000;
@@ -29,14 +38,13 @@ const unsigned long US_IN_SECONDS = 1000000;
 void show_results(Results results);
 void serial_print(Results results);
 void i2c_display(Results results);
+void applyUserConfig();
 
 
 U8G2_SH1106_128X64_NONAME_1_HW_I2C display(
     U8G2_R0,
     U8X8_PIN_NONE
 );
-
-
 
 
 // These store important values for the experiment
@@ -52,6 +60,8 @@ void __attribute__((weak)) setup() {
     Serial.begin(115200);
     Serial.println("Starting up...");
     display.begin();
+
+    applyUserConfig();
 
 
     // Describe the experient setup
@@ -97,6 +107,23 @@ Gate gate1(2, 3);
 Gate gate2(4, 5);
 
 
+bool getConfigShowResultAccel(){
+    // Define correpsondence between hardware state and user setting
+    pinMode(configPinShowResultAccel , INPUT_PULLUP);
+    return digitalRead(configPinShowResultAccel) == LOW;
+}
+
+bool getConfigShowResultSpeed(){
+    // Define correpsondence between hardware state and user setting
+    pinMode(configPinShowResultSpeed , INPUT_PULLUP);
+    return digitalRead(configPinShowResultSpeed) == LOW;
+}
+
+void applyUserConfig(){
+    // Apply hardware setting 1
+    if (getConfigShowResultSpeed()) SHOW_RESULT_ACCEL = !SHOW_RESULT_ACCEL;
+    if (getConfigShowResultAccel()) SHOW_RESULT_SPEED = !SHOW_RESULT_SPEED;
+}
 
 void serial_print(Results results){
     // Format and display the results
