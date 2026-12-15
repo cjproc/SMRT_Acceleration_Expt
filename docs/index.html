@@ -84,6 +84,11 @@
     color: #55544e;
     text-decoration: underline;
   }
+
+  details ul {
+    text-align: left;
+    padding-left: 20px;
+  }
 </style>
 
 <head>
@@ -115,7 +120,21 @@
 
 
       <footer>
-          <a href="https://github.com/cjproc/SMRT_Acceleration_Expt/blob/07-2026-12-15-add-web-programmer/extras/Troubleshooting-the-web-uploader.md">Troubleshooting</a>
+          <details><summary>Troubleshooting</summary>
+              <ul>
+                  <li>Make sure your Arduino is plugged in and is powering up.</li>
+                  <li>Refresh the page with ctrl-f5.</li>
+                  <li>Switch to Google Chrome (other browsers may provide support, but this is the standard)</li>
+                  <ol>
+                      <li>Ensure WebSerial is enabled in Google Chrome.</li>
+                      <li>Open chrome://settings/content/serial.</li>
+                      <li>Check that websites are allowed to request serial-port access.</li>
+                      <li>Check that the website isn't listed under blocked sites.</li>
+                      <li>Remove any incorrect permission entries if necessary.</li>
+                  </ol>
+                  <li>Ensure that your user has permission to write to the serial output on your operating system</li>
+              </ul>
+          </details>
 
       </footer>
     </main>
