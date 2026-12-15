@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #f5f4f0;
+    color: #292923;
+    font-family: system-ui, sans-serif;
+  }
+
+  main {
+    width: min(100% - 40px, 420px);
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.8px;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: #77766f;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+
+  button {
+    width: 100%;
+    min-height: 58px;
+    padding: 14px 20px;
+    border: 0;
+    border-radius: 9px;
+    background: #292923;
+    color: white;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 180ms ease;
+  }
+
+  button:hover {
+    background: #414139;
+  }
+
+  button:focus-visible {
+    outline: 3px solid #99978b;
+    outline-offset: 4px;
+  }
+
+  .upload-progress {
+    margin-left: 8px;
+    color: #d5d4cb;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .upload-progress:empty {
+    display: none;
+  }
+
+  footer {
+    margin-top: 28px;
+    color: #99978f;
+    font-size: 12px;
+  }
+
+  footer a {
+    color: #99978f;
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  footer a:hover {
+    color: #55544e;
+    text-decoration: underline;
+  }
+</style>
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Uploader</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://github.com/dbuezas/arduino-web-uploader/releases/download/v1.1.2/main.js"></script>
+</head>
+
+<body>
+    <main>
+      <h1>SMRT_Acceleration_Expt</h1>
+
+      <p>1. Connect your Arduino over USB.</p>
+      <button
+        arduino-uploader
+        hex-href="./SMRT_sketchbook.ino.hex"
+        board="nano"
+        verify
+      >
+        2. Upload to Arduino
+        <span class="upload-progress"></span>
+      </button>
+
+      <p>
+          3. Click <strong>connect</strong> in the popup.
+      </p>
+
+
+      <footer>
+          <a href="https://github.com/cjproc/SMRT_Acceleration_Expt/blob/07-2026-12-15-add-web-programmer/extras/Troubleshooting-the-web-uploader.md">Troubleshooting</a>
+
+      </footer>
+    </main>
+</body>
+
+</html>
