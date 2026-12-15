@@ -22,6 +22,8 @@ This is a library for running school science class acceleration experiment.
 
 ## Installation
 
+Install via [Chrome Browser](https://raw.githubusercontent.com/cjproc/SMRT_Acceleration_Expt/refs/heads/master/extras/web-programmer.md)
+
 Install through the Arduino IDE Library Manager by searching for `SMRT_Acceleration_Expt`.
 
 Install guide for [Arduino IDE v2](https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-installing-a-library/#installing-a-library).
