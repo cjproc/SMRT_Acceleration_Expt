@@ -59,8 +59,8 @@ bool Gate::objectIsDetected() {
 
 unsigned long Gate::waitForObjectState(bool object_in_gate) {
     // Returns the time that the state was detected
-    int poll_interval = 250; // the fastest with an acceptable error rate (~1min before the gate "detects" an object)
-    //int poll_interval = 26; // the fastest it will go before the AGC in the detector suppresses output
+    //int poll_interval = 250; // the fastest with an acceptable error rate (~1min before the gate "detects" an object)
+    int poll_interval = 26; // the fastest it will go before the AGC in the detector suppresses output
     while (objectIsDetected() != object_in_gate) {
         delay(poll_interval);
     }
