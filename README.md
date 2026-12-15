@@ -1,6 +1,6 @@
-# SMRT_Acceleration_Expt Library
+# SMRT_Acceleration_Expt Arduino Library
 
-This is a library for running school science class acceleration experiment.
+This is a library for running the timer gates in the AQA GCSE Physics acceleration experiment.
 
 > [NOTE]
 > **Work in Progress**
@@ -31,7 +31,7 @@ Install guide for [Arduino IDE v2](https://docs.arduino.cc/software/ide-v2/tutor
 Install guide for [Arduino CLI](https://arduino.github.io/arduino-cli/1.6/commands/arduino-cli_lib/#examples).
 
 
-## Usage
+## Usage (local only)
 
 This library offers a default experiment which works by simply including the library in a blank sketch. You don't even need to write `setup` and `loop`. Just download the library then write this sketch:
 
