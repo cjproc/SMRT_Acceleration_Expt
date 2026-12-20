@@ -1,11 +1,19 @@
 #!/usr/bin/env bash
-set -x
-version="$(sed -n "s/^version=//p" library.properties)" || {
+set -xu
+# Check that library entry latches tag and branch
+version_branch="$(git branch --show-current | sed -n "s/release-//p)"
+version_library="$(sed -n "s/^version=//p" library.properties)" || {
     echo Failed to get version flag
     exit 1
 }
-git commit --allow-empty "Release $version"
-git tag "$version"
-git push origin 
-git push origin "$version"
-
+if [[ "$version_branch" != "$version_library" ]]; then
+    echo The repository branch version and library version do not match.
+    echo Please ensure the branch name is correct. Then update the version
+    echo entry in library.properties.
+    exit 1
+fi
+version_tag="$version_library"
+git commit --allow-empty "Release $version_tag"
+git tag "$version_tag"
+git push origin
+git push origin "$version_tag"
