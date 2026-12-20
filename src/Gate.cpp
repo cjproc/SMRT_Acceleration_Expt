@@ -47,24 +47,14 @@ bool Gate::irIsDetected() {
 bool Gate::objectIsDetected() {
     //  break_is_detect: bool
     //    true is beam-break based detection, false is beam-reflect based detection (the IR bounces off the object into the detector when object is present)
-    bool means_object_detected = !irIsDetected() == NO_IR_MEANS_DETECT;
+    bool means_object_detected = (irIsDetected() == IR_MEANS_DETECT);
     return means_object_detected;
 }
 
 unsigned long Gate::waitForObjectState(bool object_in_gate) {
     // Returns the time that the state was detected
-    int poll_interval = 30; // the fastest with an acceptable error rate (~1min before the gate "detects" an object)
+    int poll_interval = 30;
     //int poll_interval = 26; // the fastest it will go before the AGC in the detector suppresses output
-    //while (objectIsDetected() != object_in_gate) {
-    //    delay(poll_interval);
-    //}
-    //unsigned long eventTime = millis();
-    //return eventTime;
-
-
-    // Due to noise, we cannot be certain that object "detected" means object is present.
-    // This method applies reasoning to improve the correctness of the result
-    // Returns the time at which the object was first detected
 
     bool present = !object_in_gate;
     int detect_threshold = 2; // How sure do we want to be?
