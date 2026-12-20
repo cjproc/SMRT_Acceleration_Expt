@@ -64,6 +64,36 @@ jobs:
           name: default-sketch
           path: dist/Default.ino.hex
 
+  pages-build:
+    runs-on: ubuntu-latest
+    needs: ci
+    if: github.ref == 'refs/heads/master'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download build artefact
+        uses: actions/download-artifact@v8
+        with:
+          name: default-sketch
+          path: docs/
+
+      - name: Upload static files as artifact
+        id: deployment
+        uses: actions/upload-pages-artifact@v3 # or specific "vX.X.X" version tag for this action
+        with:
+          path: docs/
+
+  pages-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: pages-build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
   release:
     runs-on: ubuntu-latest
