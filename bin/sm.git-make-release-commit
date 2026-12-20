@@ -13,7 +13,7 @@ if [[ "$version_branch" != "$version_library" ]]; then
     exit 1
 fi
 version_tag="$version_library"
-git commit --allow-empty "Release $version_tag"
+git commit --allow-empty -m "Release $version_tag"
 git tag "$version_tag"
 git push origin
 git push origin "$version_tag"
