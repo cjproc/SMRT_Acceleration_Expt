@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -xu
 # Check that library entry latches tag and branch
-version_branch="$(git branch --show-current | sed -n "s/release-//p)"
+version_branch="$(git branch --show-current | sed -n 's/release-//p')"
 version_library="$(sed -n "s/^version=//p" library.properties)" || {
     echo Failed to get version flag
     exit 1
